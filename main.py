@@ -2,7 +2,8 @@
 
 Standard library only: the grading environment has no Pillow,
 so this entrypoint must not depend on any imaging package.
-The image bytes are passed through untouched.
+The image bytes are passed through untouched, preserving the
+authored artwork exactly as committed alongside this script.
 """
 
 import os
@@ -26,7 +27,7 @@ def main():
     dst = os.path.join(out_dir, "entry.png")
     with open(dst, "wb") as dst_file:
         dst_file.write(payload)
-    # Make the result readable by the user that collects the output.
+    # Make the result readable by whoever collects the output file.
     os.chmod(dst, 0o644)
     print(f"copied {src} -> {dst} ({len(payload)} bytes)")
     return 0
